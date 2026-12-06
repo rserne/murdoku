@@ -80,7 +80,9 @@ h1{font:800 clamp(26px,5vw,38px)/1.05 Outfit,sans-serif;margin:0;letter-spacing:
 .notes.m{--ns:26cqw}
 .notes.off{opacity:.45}
 .notes.l{--ns:20cqw;gap:3cqw}
-.cell.under .notes{top:30cqw!important}
+.cell.under .notes{top:max(6cqw,calc(46px - 60cqw))!important}
+.cell.under .notes.m{top:max(6cqw,calc(46px - 38cqw))!important}
+.cell.under .notes.l{top:max(6cqw,calc(46px - 28cqw))!important}
 .notes i{display:grid;place-items:center;width:var(--ns);height:var(--ns);border-radius:22%;background:var(--c);color:#fff;font:700 calc(var(--ns)*.6)/1 Inter,sans-serif;font-style:normal;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .cell.nb .ico{position:absolute;left:30cqw;top:54cqw;width:40cqw;height:40cqw}
 .cell.kleed.nb::before{inset:60cqw 24cqw 10cqw;border-radius:4px}
@@ -828,7 +830,7 @@ function renderRules(){
     <div><i>${IC.x}</i><span><b>Kruisje</b>Markeer vakjes waar niemand stond.</span></div>
     <div><i>${IC.tip}</i><span><b>Tip</b>Haal een fout weg of zet iemand goed.</span></div>
     <div><i>${IC.more}</i><span><b>Meer</b>Terug, Wis het bord en Automatisch wegstrepen.</span></div>
-  </div><p class="cnote">Tussen Persoon, Potlood en Kruisje wissel je met een tik, of door met je vinger over de knoppen te schuiven.</p><p class="ver">Versie 54</p></div>`];
+  </div><p class="cnote">Tussen Persoon, Potlood en Kruisje wissel je met een tik, of door met je vinger over de knoppen te schuiven.</p><p class="ver">Versie 55</p></div>`];
   $('#rulesBody').innerHTML=`<div class="car-top"><span class="cgrab" aria-hidden="true"></span><button type="button" class="skip" id="carSkip">Overslaan</button></div>
   <div class="slides" id="slides" tabindex="-1" autofocus>${slides.join('')}</div>
   <div class="car-foot"><div class="dots" role="tablist" aria-label="Uitleg">${slides.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Stap ${i+1} van ${slides.length}"></button>`).join('')}</div><button type="button" class="btn main" id="carNext">Volgende</button></div>`;
