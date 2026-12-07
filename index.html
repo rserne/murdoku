@@ -65,6 +65,8 @@ h1{font:800 clamp(26px,5vw,38px)/1.05 Outfit,sans-serif;margin:0;letter-spacing:
 .rl.ctr{left:50%;transform:translateX(-50%)}
 .rl.over{z-index:5}
 #board{border-color:light-dark(#2b2c34,var(--wall))}
+.labels{position:absolute;inset:0;pointer-events:none;z-index:3}
+.rlbox{position:absolute}
 .walls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
 .walls path{fill:none;stroke:var(--wall);stroke-width:3.5px;stroke-linecap:square;vector-effect:non-scaling-stroke}
 .bwrap{position:relative}
@@ -581,7 +583,7 @@ function render(){
   // Kamernaam: eerst een plek waar de naam past, dan bij voorkeur in lege vakjes, zo hoog mogelijk
 
   // kamernaam: altijd in een leeg vakje; daarna liefst met ruimte ernaast, zo hoog mogelijk
-  const best={};
+  const best={};let lbl='';
   for(let c=0;c<n*n;c++){
     const r=Math.floor(c/n),k=c%n,rm=room[c],short=pz.names[rm][0].length<=4;
     let w=0;while(k+w<n&&room[c+w]===rm)w++;
@@ -604,7 +606,7 @@ function render(){
     if(p>=0)cls.push('has');
     {const bl=best[room[c]];if(c===bl.c||(bl.len>1&&c===bl.c+1&&pz.names[room[c]][0].length>4))cls.push('under')}
     let inner='';
-    if(best[room[c]].c===c)inner+=`<span class="rl" data-len="${best[room[c]].len}" style="max-width:calc(${best[room[c]].len*100}% - 8px)">${cap(pz.names[room[c]][0])}</span>`;
+    if(best[room[c]].c===c)lbl+=`<div class="rlbox" data-lc="${c}" style="left:${c%n*100/n}%;top:${Math.floor(c/n)*100/n}%;width:${100/n}%;height:${100/n}%"><span class="rl" data-len="${best[room[c]].len}" style="max-width:calc(${best[room[c]].len*100}% - 8px)">${cap(pz.names[room[c]][0])}</span></div>`;
     if(o&&o!=='kleed'&&p<0)inner+=`<svg class="ico" aria-hidden="true"><use href="#i-${o}"/></svg>`;
     const own=p<0&&state.marks.includes(c),nt=!own&&p<0&&state.notes&&state.notes[c]&&state.notes[c].length?state.notes[c]:null,au=p<0&&autoSet.has(c)&&!BLOCK[o];
     if(own)inner+=`<svg class="mk" aria-hidden="true"><use href="#i-x"/></svg>`;
@@ -621,9 +623,10 @@ function render(){
   }
   let wd='';
   for(let c=0;c<n*n;c++){const r=Math.floor(c/n),k=c%n;if(r>0&&room[c]!==room[c-n])wd+=`M${k} ${r}h1`;if(k>0&&room[c]!==room[c-1])wd+=`M${k} ${r}v1`}
+  h+=`<div class="labels" aria-hidden="true">${lbl}</div>`;
   h+=`<svg class="walls" viewBox="0 0 ${n} ${n}" preserveAspectRatio="none" aria-hidden="true"><path d="${wd}"/></svg>`;
   board.innerHTML=h;
-  board.querySelectorAll('.rl').forEach(l=>{const cw=l.parentElement.clientWidth,tw=l.scrollWidth,nx=l.parentElement.nextElementSibling;
+  board.querySelectorAll('.rl').forEach(l=>{const cw=l.parentElement.clientWidth,tw=l.scrollWidth,nx=board.querySelector(`.cell[data-c="${+l.parentElement.dataset.lc+1}"]`);
     const span=Math.min(+l.dataset.len,Math.ceil((tw+12)/cw));if(nx&&nx.classList.contains('cell')&&+l.dataset.len>1)nx.classList.toggle('under',span>1&&tw>cw-12);
     if(tw<=cw-12){l.classList.add('ctr');return}if(span>1&&tw<=span*cw-12){l.style.left=Math.round((span*cw-tw)/2)+'px';return}if(l.scrollWidth>l.clientWidth)l.classList.add('sm');if(l.scrollWidth>l.clientWidth){l.style.maxWidth='none';l.classList.add('over')}});
   const S=state.sel,sc=S>=0?pz.clues.find(c=>c.p===S):null;
@@ -830,7 +833,7 @@ function renderRules(){
     <div><i>${IC.x}</i><span><b>Kruisje</b>Markeer vakjes waar niemand stond.</span></div>
     <div><i>${IC.tip}</i><span><b>Tip</b>Haal een fout weg of zet iemand goed.</span></div>
     <div><i>${IC.more}</i><span><b>Meer</b>Terug, Wis het bord en Automatisch wegstrepen.</span></div>
-  </div><p class="cnote">Tussen Persoon, Potlood en Kruisje wissel je met een tik, of door met je vinger over de knoppen te schuiven.</p><p class="ver">Versie 55</p></div>`];
+  </div><p class="cnote">Tussen Persoon, Potlood en Kruisje wissel je met een tik, of door met je vinger over de knoppen te schuiven.</p><p class="ver">Versie 56</p></div>`];
   $('#rulesBody').innerHTML=`<div class="car-top"><span class="cgrab" aria-hidden="true"></span><button type="button" class="skip" id="carSkip">Overslaan</button></div>
   <div class="slides" id="slides" tabindex="-1" autofocus>${slides.join('')}</div>
   <div class="car-foot"><div class="dots" role="tablist" aria-label="Uitleg">${slides.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Stap ${i+1} van ${slides.length}"></button>`).join('')}</div><button type="button" class="btn main" id="carNext">Volgende</button></div>`;
