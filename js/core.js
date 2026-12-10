@@ -1,7 +1,7 @@
 const ROOMS=[['keuken','in de'],['salon','in de'],['serre','in de'],['hal','in de'],['zolder','op de'],['kelder','in de'],['atelier','in het'],['kantoor','in het'],['garage','in de'],['eetkamer','in de']];
 const PEOPLE=[['Anna','#1d6fd1'],['Bram','#e0711b'],['Chantal','#1f9a55'],['Daan','#8a3fc4'],['Eva','#d42f6b'],['Floris','#0b8fa3']];
 const VICTIM=['Vincent','#6b6b73'];
-const BLOCK={plant:1,kast:1};
+const BLOCK={plant:1,kast:1,tafel:1,tv:1};
 const DIFF={
  makkelijk:{n:5,rooms:4,label:'Makkelijk',w:{roomOn:5,roomBeside:4,room:3,on:2,beside:1,edge:1,with:1,alone:2,notroom:0}},
  gemiddeld:{n:6,rooms:5,label:'Gemiddeld',w:{roomOn:3,roomBeside:3,room:3,on:2,beside:2,edge:2,with:2,alone:2,notroom:.4}},
@@ -30,8 +30,8 @@ function generate(seed,diffKey){
     // meubels
     const obj=new Array(N).fill(null);
     for(let c=0;c<N;c++){const x=R();
-      if(x<0.14)obj[c]=R()<0.55?'plant':'kast';
-      else if(x<0.36){const y=R();obj[c]=y<0.5?'stoel':y<0.72?'bed':'kleed'}}
+      if(x<0.15){const y=R();obj[c]=y<0.34?'plant':y<0.62?'kast':y<0.84?'tafel':'tv'}
+      else if(x<0.38){const y=R();obj[c]=y<0.34?'stoel':y<0.54?'bed':y<0.78?'kleed':'bank'}}
     // oplossing: één persoon per rij en kolom
     let cols=null;
     for(let t=0;t<300&&!cols;t++){const p=shuffle([...Array(n).keys()]);if(p.every((col,row)=>!BLOCK[obj[row*n+col]]))cols=p}
@@ -140,16 +140,16 @@ function solve(pz,clues,limit=400000){
   return over?-1:count;
 }
 
-const OBJ={stoel:['stoel','een stoel'],bed:['bed','een bed'],kleed:['kleed','een kleed'],plant:['plant','een plant'],kast:['boekenkast','een boekenkast']};
+const OBJ={stoel:['stoel','een stoel'],bed:['bed','een bed'],kleed:['kleed','een kleed'],plant:['plant','een plant'],kast:['boekenkast','een boekenkast'],bank:['bank','een bank'],tafel:['tafel','een tafel'],tv:['tv','een tv']};
 function clueText(pz,cl){
   const P=pz.people[cl.p].name,isV=cl.p===pz.V,rn=i=>pz.names[i][1]+' '+pz.names[i][0];
   const been=isV?'lag':'was',stand=isV?'lag':'stond';
   switch(cl.t){
     case 'room':return `${P} ${been} ${rn(cl.a)}.`;
-    case 'roomOn':return cl.b==='stoel'?`${P} zat op een stoel ${rn(cl.a)}.`:cl.b==='bed'?`${P} lag op een bed ${rn(cl.a)}.`:`${P} ${stand} op een kleed ${rn(cl.a)}.`;
+    case 'roomOn':return cl.b==='stoel'||cl.b==='bank'?`${P} zat op ${OBJ[cl.b][1]} ${rn(cl.a)}.`:cl.b==='bed'?`${P} lag op een bed ${rn(cl.a)}.`:`${P} ${stand} op een kleed ${rn(cl.a)}.`;
     case 'roomBeside':return `${P} ${stand} ${rn(cl.a)} naast ${OBJ[cl.b][1]}.`;
     case 'notroom':return `${P} ${been} niet ${rn(cl.a)}.`;
-    case 'on':return cl.a==='stoel'?`${P} zat op een stoel.`:cl.a==='bed'?`${P} lag op een bed.`:`${P} ${stand} op een kleed.`;
+    case 'on':return cl.a==='stoel'||cl.a==='bank'?`${P} zat op ${OBJ[cl.a][1]}.`:cl.a==='bed'?`${P} lag op een bed.`:`${P} ${stand} op een kleed.`;
     case 'beside':return `${P} ${stand} naast ${OBJ[cl.a][1]}.`;
     case 'edge':return `${P} ${stand} ${{top:'in de bovenste rij',bottom:'in de onderste rij',left:'in de linkerkolom',right:'in de rechterkolom'}[cl.a]}.`;
     case 'with':return `${P} ${been} in dezelfde kamer als ${pz.people[cl.a].name}.`;

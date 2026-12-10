@@ -343,9 +343,12 @@ dialog::backdrop{background:rgba(10,10,16,.55);backdrop-filter:blur(3px)}
 .bigill .ill{transform:scale(2.05);background-color:transparent}
 .bigill .ill .face{box-shadow:none}
 .bigill.v .face{width:128px;box-shadow:none;animation:none}
-.slide .furn{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 0}
-.slide .furn span{min-height:34px;font-size:13px;padding:0 12px 0 6px;background:var(--glass-hi);border:1px solid var(--edge)}
+.slide .furn{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 5px;margin-left:-10px!important;margin-right:-10px!important;margin:18px 0 0}
+.slide .furn span{min-height:34px;font-size:12.5px;gap:6px;padding:0 10px 0 6px;background:var(--glass-hi);border:1px solid var(--edge)}
 .slide .furn svg{width:20px;height:20px}
+.slide .furn .br{flex-basis:100%;height:0}
+.slide .furn .no{background:repeating-linear-gradient(-45deg,transparent 0 6px,color-mix(in srgb,var(--soft) 28%,transparent) 6px 7.5px),var(--glass);color:var(--soft);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--soft) 70%,transparent)}
+.slide .furn .rugsw{width:16px;height:13px}
 .slide.ctl{justify-content:flex-start;align-items:stretch;text-align:left;padding-top:8px}
 .slide.ctl .kick,.slide.ctl h3{text-align:center}
 .slide.ctl .kick{margin-top:6px}
@@ -412,6 +415,9 @@ dialog::backdrop{background:light-dark(rgba(40,40,60,.18),rgba(0,0,0,.45));-webk
   <symbol id="i-stoel" viewBox="0 0 24 24"><path fill="var(--wood)" d="M6.5 2.5h2.6v9.3h8.4v3H9.1v6.7H6.5zM14.9 14.8h2.6v6.7h-2.6z"/></symbol>
   <symbol id="i-plant" viewBox="0 0 24 24"><path fill="var(--leaf)" d="M12 15C11.5 10.5 8.5 7.5 4 6.5c.3 4.6 3.3 8 8 8.5zM12 15c.5-4.5 3.5-7.5 8-8.5-.3 4.6-3.3 8-8 8.5zM12 15c-1.6-4-1.4-8.3 0-12 1.4 3.7 1.6 8 0 12z"/><path fill="var(--pot)" d="M7.5 14.5h9l-1.4 7H8.9z"/></symbol>
   <symbol id="i-kast" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5" fill="var(--wood)"/><rect x="5.6" y="4" width="12.8" height="7" rx=".6" fill="var(--sheet)"/><rect x="5.6" y="12.6" width="12.8" height="7.4" rx=".6" fill="var(--sheet)"/><path d="M6.6 5.2h1.8V11H6.6zM9 6h1.6v5H9zM11.2 5.4h2v5.6h-2zM7 13.8h2v6.2H7zM9.6 14.6h1.6V20H9.6zM13 14h2v6h-2z" fill="var(--quilt)"/><path d="M14 5.4l2 .4-1 5.2-2-.4z" fill="var(--hot)"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="7.5" rx="2.2" fill="#b8604a"/><rect x="3.5" y="11.4" width="17" height="5.4" rx="1.8" fill="#d77d63"/><rect x="2" y="9.2" width="3.6" height="8.6" rx="1.6" fill="#a85540"/><rect x="18.4" y="9.2" width="3.6" height="8.6" rx="1.6" fill="#a85540"/><rect x="4.4" y="17.6" width="1.8" height="2.6" rx=".6" fill="var(--wood)"/><rect x="17.8" y="17.6" width="1.8" height="2.6" rx=".6" fill="var(--wood)"/></symbol>
+  <symbol id="i-tafel" viewBox="0 0 24 24"><path fill="#f3efe7" d="M8.2 5.8h3.6v2.6a1.8 1.8 0 0 1-3.6 0z"/><path d="M11.8 6.6h.6a1 1 0 0 1 0 2h-.6" fill="none" stroke="#f3efe7" stroke-width=".9"/><ellipse cx="16" cy="8.9" rx="2.6" ry=".9" fill="#f3efe7"/><rect x="2.5" y="9.6" width="19" height="2.8" rx="1" fill="#b77a45"/><rect x="4.4" y="12.2" width="2.2" height="9" rx=".8" fill="#9a6436"/><rect x="17.4" y="12.2" width="2.2" height="9" rx=".8" fill="#9a6436"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="1.8" fill="#2b2d36"/><rect x="4" y="5" width="16" height="10" rx=".8" fill="#5b8de0"/><path d="M4 5h7l-4 10H4z" fill="#8fb3f0" opacity=".55"/><rect x="10.6" y="16.4" width="2.8" height="2.6" fill="#2b2d36"/><rect x="7" y="18.6" width="10" height="2.2" rx="1.1" fill="#2b2d36"/></symbol>
   <symbol id="i-bed" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.4" fill="var(--wood)"/><rect x="6.3" y="3.8" width="11.4" height="16.4" rx="1.6" fill="var(--sheet)"/><rect x="7.6" y="4.8" width="8.8" height="3.6" rx="1.8" fill="var(--sheet)" stroke="var(--soft)" stroke-width=".6"/><rect x="6.3" y="10.2" width="11.4" height="10" rx="1.4" fill="var(--quilt)"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="rgba(10,10,16,.72)" stroke-width="5.4" stroke-linecap="round"/><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
 </svg>
@@ -557,7 +563,7 @@ function roomName(i){return pz.names[i][1]+' '+pz.names[i][0]}
 function cap(s){return s[0].toUpperCase()+s.slice(1)}
 function cellDesc(c){const o=pz.obj[c],rn=roomName(pz.room[c]);return o?`${cap(OBJ[o][1])} ${rn}`:`Een leeg vakje ${rn}`}
 function placedText(p,c){const o=pz.obj[c],rn=roomName(pz.room[c]),nm=pz.people[p].name,v=p===pz.V;
-  if(o==='stoel')return `${nm} zit op een stoel ${rn}.`;if(o==='bed')return `${nm} ligt op een bed ${rn}.`;
+  if(o==='stoel'||o==='bank')return `${nm} zit op ${OBJ[o][1]} ${rn}.`;if(o==='bed')return `${nm} ligt op een bed ${rn}.`;
   if(o==='kleed')return `${nm} ${v?'ligt':'staat'} op een kleed ${rn}.`;return `${nm} ${v?'ligt':'staat'} ${rn}.`}
 
 function start(diff,seed,saved){
@@ -628,7 +634,8 @@ function render(){
   board.innerHTML=h;
   board.querySelectorAll('.rl').forEach(l=>{const cw=l.parentElement.clientWidth,tw=l.scrollWidth,nx=board.querySelector(`.cell[data-c="${+l.parentElement.dataset.lc+1}"]`);
     const span=Math.min(+l.dataset.len,Math.ceil((tw+12)/cw));if(nx&&nx.classList.contains('cell')&&+l.dataset.len>1)nx.classList.toggle('under',span>1&&tw>cw-12);
-    if(tw<=cw-12){l.classList.add('ctr');return}if(span>1&&tw<=span*cw-12){l.style.left=Math.round((span*cw-tw)/2)+'px';return}if(l.scrollWidth>l.clientWidth)l.classList.add('sm');if(l.scrollWidth>l.clientWidth){l.style.maxWidth='none';l.classList.add('over')}});
+    if(tw<=cw-12){l.classList.add('ctr');return}if(span>1&&tw<=span*cw-12){l.style.left=Math.round((span*cw-tw)/2)+'px';return}if(l.scrollWidth>l.clientWidth)l.classList.add('sm');if(l.scrollWidth>l.clientWidth){l.style.maxWidth='none';l.classList.add('over')}
+    const rx=l.parentElement.offsetLeft+l.offsetLeft+l.offsetWidth-board.clientWidth+4;if(rx>0)l.style.left=(l.offsetLeft-rx)+'px'});
   const S=state.sel,sc=S>=0?pz.clues.find(c=>c.p===S):null;
   const picking=state.solved&&!state.closed;
   tray.innerHTML=people.map((per,p)=>`<button type="button" class="pick${p===S?' on':''}${state.place[p]>=0&&!picking?' done':''}" data-p="${p}" style="--pc:${per.col}" aria-pressed="${p===S}">${face(p)}${state.place[p]>=0&&!picking?'<span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>':''}<span>${per.name}</span></button>`).join('');
@@ -821,19 +828,19 @@ function renderRules(){
   const R=[
     ['Iedereen moet op het bord','De verdachten én Vincent. Iedereen krijgt precies één vakje.'],
     ['Eén persoon per rij en kolom','Net als de cijfers in een sudoku: in elke rij en elke kolom staat precies één persoon.'],
-    ['Niet op planten en kasten','Op een stoel, bed of kleed mag je wel staan. Tik op een vakje om te zien wat er staat.'],
+    ['Niet overal kun je staan','Op een stoel, bank, bed of kleed mag je wel staan. Op een plant, kast, tafel of tv niet.'],
     ['Elke aanwijzing klopt','‘Naast’ is direct links, rechts, boven of onder, in dezelfde kamer. Door een muur heen telt niet.'],
     ['De dader was alleen met Vincent','De enige verdachte in dezelfde kamer als Vincent heeft het gedaan.']];
   const ILL=[`<div class="ill">${fc(A[0],A[1],'left:6px;top:8px')}${fc(B[0],B[1],'left:30px;top:16px')}${fc(V[0],V[1],'left:15px;top:32px')}</div>`,`<div class="ill"><svg viewBox="0 0 64 64"><g fill="none" stroke="var(--soft)" stroke-width="1.4" opacity=".6"><rect x="6" y="6" width="52" height="52" rx="5"/><path d="M23.3 6v52M40.6 6v52M6 23.3h52M6 40.6h52"/></g>${dots}</svg></div>`,`<div class="ill" style="background:repeating-linear-gradient(-45deg,var(--card) 0 6px,color-mix(in srgb,var(--card) 70%,var(--soft)) 6px 7px)"><svg viewBox="0 0 64 64"><use href="#i-plant" x="5" y="8" width="28" height="28"/><use href="#i-kast" x="31" y="28" width="28" height="28"/></svg></div>`,`<div class="ill"><svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="26" fill="var(--r3)"/><rect x="6" y="32" width="52" height="26" fill="var(--r0)"/><path d="M6 32h52" stroke="var(--wall)" stroke-width="3"/><use href="#i-stoel" x="9" y="9" width="20" height="20"/><circle cx="45" cy="19" r="8" fill="#1d6fd1"/><use href="#i-plant" x="35" y="35" width="20" height="20"/><path d="M28 19h6" stroke="#1f9a55" stroke-width="2.4" stroke-linecap="round"/><path d="M45 29v6" stroke="var(--alarm)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 3"/></svg></div>`,`<div class="ill"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="38" height="56" rx="6" fill="var(--r2)"/><path d="M42 4v56" stroke="var(--wall)" stroke-width="3"/></svg>${fc(V[0],V[1],'left:9px;top:8px')}${fc(C[0],C[1],'left:9px;top:34px')}${fc(B[0],B[1],'left:44px;top:20px;width:20px;opacity:.6')}</div>`];
   const slides=[`<div class="slide"><div class="bigill v">${fc(V[0],V[1])}</div><span class="kick" id="rulesTitle">Zo speel je Murdoku</span><h3>Iemand heeft Vincent vermoord</h3><p>Zet iedereen op de plattegrond en ontmasker de dader. In vijf regels weet je hoe het werkt.</p></div>`,
-    ...R.map(([t,p],i)=>`<div class="slide"><div class="bigill">${ILL[i]}</div><span class="kick">Regel ${i+1} van 5</span><h3>${t}</h3><p>${p}</p>${i===2?`<div class="furn"><span><svg><use href="#i-stoel"/></svg>Stoel</span><span><svg><use href="#i-bed"/></svg>Bed</span><span><i class="rugsw"></i>Kleed</span><span class="no"><svg><use href="#i-plant"/></svg>Plant</span><span class="no"><svg><use href="#i-kast"/></svg>Boekenkast</span></div>`:''}</div>`),
+    ...R.map(([t,p],i)=>`<div class="slide"><div class="bigill">${ILL[i]}</div><span class="kick">Regel ${i+1} van 5</span><h3>${t}</h3><p>${p}</p>${i===2?`<div class="furn"><span><svg><use href="#i-stoel"/></svg>Stoel</span><span><svg><use href="#i-bank"/></svg>Bank</span><span><svg><use href="#i-bed"/></svg>Bed</span><span><i class="rugsw"></i>Kleed</span><b class="br"></b><span class="no"><svg><use href="#i-plant"/></svg>Plant</span><span class="no"><svg><use href="#i-kast"/></svg>Kast</span><span class="no"><svg><use href="#i-tafel"/></svg>Tafel</span><span class="no"><svg><use href="#i-tv"/></svg>Tv</span></div>`:''}</div>`),
     `<div class="slide ctl"><span class="kick">Bediening</span><h3>Zo bedien je het spel</h3><div class="ctrl">
     <div><i>${IC.person}</i><span><b>Persoon</b>Kies een gezicht en tik op een vakje.</span></div>
     <div><i>${IC.pencil}</i><span><b>Potlood</b>Noteer waar iemand zou kunnen staan.</span></div>
     <div><i>${IC.x}</i><span><b>Kruisje</b>Markeer vakjes waar niemand stond.</span></div>
     <div><i>${IC.tip}</i><span><b>Tip</b>Haal een fout weg of zet iemand goed.</span></div>
     <div><i>${IC.more}</i><span><b>Meer</b>Terug, Wis het bord en Automatisch wegstrepen.</span></div>
-  </div><p class="cnote">Tussen Persoon, Potlood en Kruisje wissel je met een tik, of door met je vinger over de knoppen te schuiven.</p><p class="ver">Versie 56</p></div>`];
+  </div><p class="cnote">Tussen Persoon, Potlood en Kruisje wissel je met een tik, of door met je vinger over de knoppen te schuiven.</p><p class="ver">Versie 57</p></div>`];
   $('#rulesBody').innerHTML=`<div class="car-top"><span class="cgrab" aria-hidden="true"></span><button type="button" class="skip" id="carSkip">Overslaan</button></div>
   <div class="slides" id="slides" tabindex="-1" autofocus>${slides.join('')}</div>
   <div class="car-foot"><div class="dots" role="tablist" aria-label="Uitleg">${slides.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Stap ${i+1} van ${slides.length}"></button>`).join('')}</div><button type="button" class="btn main" id="carNext">Volgende</button></div>`;
