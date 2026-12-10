@@ -412,7 +412,7 @@ dialog::backdrop{background:light-dark(rgba(40,40,60,.18),rgba(0,0,0,.45));-webk
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-stoel" viewBox="0 0 24 24"><rect x="5.6" y="3" width="2.8" height="18.5" rx="1.2" fill="var(--wood)"/><rect x="15.6" y="13" width="2.8" height="8.5" rx="1.2" fill="var(--wood)"/><rect x="5.6" y="12.6" width="12.8" height="2.4" rx=".9" fill="var(--wood)"/><rect x="8" y="9.6" width="10.2" height="3.4" rx="1.4" fill="#e2483a"/></symbol>
+  <symbol id="i-stoel" viewBox="0 0 24 24"><rect x="5.6" y="3" width="2.8" height="18.5" rx="1.2" fill="var(--wood)"/><rect x="15.6" y="13" width="2.8" height="8.5" rx="1.2" fill="var(--wood)"/><rect x="5.6" y="12.6" width="12.8" height="2.4" rx=".9" fill="var(--wood)"/><rect x="8" y="9.6" width="10.2" height="3.4" rx="1.4" fill="var(--quilt)"/></symbol>
   <symbol id="i-plant" viewBox="0 0 24 24"><path fill="var(--leaf)" d="M12 15C11.5 10.5 8.5 7.5 4 6.5c.3 4.6 3.3 8 8 8.5zM12 15c.5-4.5 3.5-7.5 8-8.5-.3 4.6-3.3 8-8 8.5zM12 15c-1.6-4-1.4-8.3 0-12 1.4 3.7 1.6 8 0 12z"/><path fill="var(--pot)" d="M7.5 14.5h9l-1.4 7H8.9z"/></symbol>
   <symbol id="i-kast" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5" fill="var(--wood)"/><rect x="5.6" y="4" width="12.8" height="7" rx=".6" fill="var(--sheet)"/><rect x="5.6" y="12.6" width="12.8" height="7.4" rx=".6" fill="var(--sheet)"/><path d="M6.6 5.2h1.8V11H6.6zM9 6h1.6v5H9zM11.2 5.4h2v5.6h-2zM7 13.8h2v6.2H7zM9.6 14.6h1.6V20H9.6zM13 14h2v6h-2z" fill="var(--quilt)"/><path d="M14 5.4l2 .4-1 5.2-2-.4z" fill="var(--hot)"/></symbol>
   <symbol id="i-bank" viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="7.5" rx="2.2" fill="#b8604a"/><rect x="3.5" y="11.4" width="17" height="5.4" rx="1.8" fill="#d77d63"/><rect x="2" y="9.2" width="3.6" height="8.6" rx="1.6" fill="#a85540"/><rect x="18.4" y="9.2" width="3.6" height="8.6" rx="1.6" fill="#a85540"/><rect x="4.4" y="17.6" width="1.8" height="2.6" rx=".6" fill="var(--wood)"/><rect x="17.8" y="17.6" width="1.8" height="2.6" rx=".6" fill="var(--wood)"/></symbol>
@@ -840,7 +840,7 @@ function renderRules(){
     <div><i>${IC.x}</i><span><b>Kruisje</b>Markeer vakjes waar niemand stond.</span></div>
     <div><i>${IC.tip}</i><span><b>Tip</b>Haal een fout weg of zet iemand goed.</span></div>
     <div><i>${IC.more}</i><span><b>Meer</b>Terug, Wis het bord en Automatisch wegstrepen.</span></div>
-  </div><p class="cnote">Tussen Persoon, Potlood en Kruisje wissel je met een tik, of door met je vinger over de knoppen te schuiven.</p><p class="ver">Versie 61</p></div>`];
+  </div><p class="cnote">Tussen Persoon, Potlood en Kruisje wissel je met een tik, of door met je vinger over de knoppen te schuiven.</p><p class="ver">Versie 62</p></div>`];
   $('#rulesBody').innerHTML=`<div class="car-top"><span class="cgrab" aria-hidden="true"></span><button type="button" class="skip" id="carSkip">Overslaan</button></div>
   <div class="slides" id="slides" tabindex="-1" autofocus>${slides.join('')}</div>
   <div class="car-foot"><div class="dots" role="tablist" aria-label="Uitleg">${slides.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Stap ${i+1} van ${slides.length}"></button>`).join('')}</div><button type="button" class="btn main" id="carNext">Volgende</button></div>`;
